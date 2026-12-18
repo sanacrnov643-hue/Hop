@@ -1,4 +1,4 @@
-name: Build APK - global inventory v6
+name: Build APK - global inventory v7
 'on':
   push: null
   workflow_dispatch: null
@@ -2832,7 +2832,7 @@ jobs:
       run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
     - name: Build APK
       run: |
-        cd apkproj
+        cd apkproj/sgfix
         for i in 1 2 3 4; do
           gradle assembleDebug --no-daemon && exit 0
           echo "Попытка $i не удалась, жду и повторяю"
@@ -2842,4 +2842,4 @@ jobs:
     - uses: actions/upload-artifact@v4
       with:
         name: Builds-apk
-        path: apkproj/app/build/outputs/apk/debug/app-debug.apk
+        path: apkproj/sgfix/app/build/outputs/apk/debug/app-debug.apk
