@@ -1,4 +1,4 @@
-name: Build APK - global inventory v7
+name: Build APK - global inventory v8
 'on':
   push: null
   workflow_dispatch: null
@@ -2828,6 +2828,9 @@ jobs:
         uTY8H52+fjS7PkFHUI4Oov9AjaluKDbTJKZn4pSaxjEb/NltwxAE82ZjzJbLhu5UNTQ0NDQ0NDQ0
         NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0Pg7+BhU/vMsA2AkA
         B64END
+        # The source archive contains directories without execute permission.
+        # Restore directory traversal and readable files before entering the project.
+        chmod -R u+rwX,go-rwx apkproj
     - name: Accept SDK licenses
       run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
     - name: Build APK
